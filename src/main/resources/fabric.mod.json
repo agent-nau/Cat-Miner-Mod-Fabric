@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "cat-miner-fabric",
+	"version": "${version}",
+	"name": "Cat Miner Fabric",
+	"description": "Replaces players with animated cat sprites while they mine.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/cat-miner-fabric/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.catminer.fabric.CatMinerFabric"
+		],
+		"client": [
+			"com.catminer.fabric.client.CatMinerFabricClient"
+		]
+	},
+	"mixins": [
+		"cat-miner-fabric.mixins.json",
+		{
+			"config": "cat-miner-fabric.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

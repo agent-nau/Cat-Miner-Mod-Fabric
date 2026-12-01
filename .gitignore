@@ -1,0 +1,43 @@
+# Gradle build output and caches
+.gradle/
+build/
+out/
+classes/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE and editor state
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+*.code-workspace
+
+# Fabric development run directory
+run/
+
+# Java runtime and crash files
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+*.jfr
+
+# Package archives and temporary build files
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!gradle-wrapper.jar
+
+# Logs and temporary editor files
+*.log
+*.tmp
+*.bak
+*~
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
