@@ -1,7 +1,6 @@
-package com.catminer.fabric.client.mixin;
+package com.catminer.fabric.client;
 
 import com.catminer.fabric.CatMinerFabric;
-import com.catminer.fabric.client.CatMinerFabricClient;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;
@@ -15,20 +14,22 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 @SuppressWarnings("null")
-final class CatSpriteRenderer {
+public final class CatSpriteRenderer {
 	private static final int COLUMNS = 8;
 	private static final int FRONT_FRAMES = 127;
 	private static final int FRONT_ROWS = 16;
 	private static final int BACK_FRAMES = 119;
 	private static final int BACK_ROWS = 15;
 	private static final long FRAME_MILLIS = 40L;
+	private static final float SPRITE_WIDTH = 3.4F;
+	private static final float SPRITE_HEIGHT = 2.4F;
 	private static final Identifier FRONT_TEXTURE = CatMinerFabric.id("textures/entity/cat_front.png");
 	private static final Identifier BACK_TEXTURE = CatMinerFabric.id("textures/entity/cat_back.png");
 
 	private CatSpriteRenderer() {
 	}
 
-	static void submit(AbstractClientPlayer player, LivingEntityRenderState state, PoseStack poseStack,
+	public static void submit(AbstractClientPlayer player, LivingEntityRenderState state, PoseStack poseStack,
 			SubmitNodeCollector collector, CameraRenderState cameraState) {
 		Vec3 toCamera = cameraState.pos.subtract(player.position());
 		boolean front = player.getLookAngle().dot(toCamera) > 0.0;
@@ -45,12 +46,13 @@ final class CatSpriteRenderer {
 		RenderType renderType = RenderTypes.entityTranslucent(texture);
 
 		poseStack.pushPose();
-		poseStack.mulPose(new Matrix4f().rotationY((float) Math.toRadians(180.0F - cameraState.yRot)));
+		float billboardYaw = (float) Math.atan2(toCamera.x, toCamera.z);
+		poseStack.mulPose(new Matrix4f().rotationY(billboardYaw));
 		collector.submitCustomGeometry(poseStack, renderType, (pose, vertices) -> {
-			addVertex(vertices, pose, -0.5F, 0.0F, u0, v1, state.lightCoords);
-			addVertex(vertices, pose, 0.5F, 0.0F, u1, v1, state.lightCoords);
-			addVertex(vertices, pose, 0.5F, 1.8F, u1, v0, state.lightCoords);
-			addVertex(vertices, pose, -0.5F, 1.8F, u0, v0, state.lightCoords);
+			addVertex(vertices, pose, -SPRITE_WIDTH / 2.0F, 0.0F, u0, v1, state.lightCoords);
+			addVertex(vertices, pose, SPRITE_WIDTH / 2.0F, 0.0F, u1, v1, state.lightCoords);
+			addVertex(vertices, pose, SPRITE_WIDTH / 2.0F, SPRITE_HEIGHT, u1, v0, state.lightCoords);
+			addVertex(vertices, pose, -SPRITE_WIDTH / 2.0F, SPRITE_HEIGHT, u0, v0, state.lightCoords);
 		});
 		poseStack.popPose();
 	}

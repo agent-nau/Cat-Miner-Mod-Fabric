@@ -1,6 +1,7 @@
 package com.catminer.fabric.client.mixin;
 
 import com.catminer.fabric.client.CatMinerFabricClient;
+import com.catminer.fabric.client.CatSpriteRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
