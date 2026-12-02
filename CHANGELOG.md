@@ -2,6 +2,15 @@
 
 Notable changes to Cat Miner are recorded here.
 
+## [1.0.1] - 2026-12-02
+
+### Fixed
+
+- Fixed the mining avatar crash caused by referencing a mixin-package sprite helper from the renderer mixin.
+- Moved the sprite renderer helper into the normal client package and excluded it from mixin transformation.
+- Updated third-person billboard sizing to keep the cat at the correct height while widening it to match the sprite proportions.
+- Improved the cat's camera-facing orientation while mining.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added
